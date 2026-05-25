@@ -1,0 +1,57 @@
+# ============================================================
+# ff-signal-sf1 — Render Deployment Configuration
+# ============================================================
+
+services:
+  # --- API Service ---
+  - type: web
+    name: ff-signal-sf1-api
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: |
+      npm install
+      npm run build:native
+      npm run build:ts
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: FCS_API_KEY
+        sync: false
+      - key: FCS_WS_URL
+        value: wss://ws-v4.fcsapi.com/ws
+      - key: FCS_API_URL
+        value: https://api-v4.fcsapi.com
+      - key: ITICK_WS_URL
+        value: wss://api-free.itick.org/forex
+      - key: ITICK_API_URL
+        value: https://api0.itick.org
+      - key: BINANCE_WS_URL
+        value: wss://stream.binance.com:9443/ws
+      - key: BINANCE_API_URL
+        value: https://api.binance.com
+      - key: REDIS_MODE
+        value: local
+      - key: REDIS_HOST
+        value: localhost
+      - key: REDIS_PORT
+        value: "6379"
+      - key: REDIS_DB
+        value: "0"
+      - key: REDIS_KEY_PREFIX
+        value: ff_signal_sf1
+      - key: LOG_LEVEL
+        value: info
+
+  # --- Redis Service (si mode render) ---
+  # Décommentez si vous passez au plan payant Render
+  # - type: redis
+  #   name: ff-signal-sf1-redis
+  #   region: frankfurt
+  #   plan: free
+  #   ipAllowList: []

@@ -1,0 +1,63 @@
+# ============================================================
+# ff-signal-sf1 — Git Ignore
+# ============================================================
+
+# --- Dépendances ---
+node_modules/
+target/
+Cargo.lock
+
+# --- Environnement ---
+.env
+.env.local
+.env.production
+
+# --- Build ---
+dist/
+build/
+native/index.node
+*.tsbuildinfo
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- OS ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Redis ---
+dump.rdb
+appendonly.aof
+
+# --- Tests ---
+coverage/
+.nyc_output/
+
+# --- Temp ---
+tmp/
+temp/
+*.tmp
+
+# --- Certificats ---
+*.pem
+*.key
+*.crt
